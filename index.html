@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen 👑</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            background-color: #fff5f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            width: 320px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            position: absolute;
+            transition: transform 0.6s ease, opacity 0.5s ease;
+            border: 2px solid #ffb3c1;
+        }
+
+        .hidden {
+            transform: translateY(-100vh) rotate(10deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        h2 { color: #ff4d6d; margin-bottom: 15px; }
+        p { color: #555; line-height: 1.5; font-size: 1.1rem; }
+
+        .btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover { background: #c9184a; transform: scale(1.05); }
+        
+        .emoji { font-size: 50px; display: block; margin-bottom: 10px; }
+
+        /* Floating Animation */
+        .card { animation: float 3s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="card3" class="card hidden">
+        <span class="emoji">🎁</span>
+        <h2>Shotti Sorry!</h2>
+        <p>Tumi hashle amar prithibi bhalo thake. Maf kore daw, ebar theke ghum ke 'No' bole tomake 'Yes' bolbo! ❤️</p>
+        <button class="btn" onclick="celebrate()">I Forgive You! 😘</button>
+    </div>
+
+    <div id="card2" class="card hidden">
+        <span class="emoji">😴</span>
+        <h2>Oshubidha Ta Ki Chilo?</h2>
+        <p>Ghum amake joriye dhorse, ami onke cheshta korsi chutiye ashte kintu pari ni! Tumi ki rag korei thakbe? 🥺</p>
+        <button class="btn" onclick="nextCard(2)">Nah, Thik Ache...</button>
+    </div>
+
+    <div id="card1" class="card">
+        <span class="emoji">👋</span>
+        <h2>Hey My Love!</h2>
+        <p>Tomar jonno chotto ekta message ache... Ektu dekho to please? 👉👈</p>
+        <button class="btn" onclick="nextCard(1)">Ki Message?</button>
+    </div>
+
+    <script>
+        function nextCard(current) {
+            document.getElementById('card' + current).classList.add('hidden');
+            document.getElementById('card' + (current + 1)).classList.remove('hidden');
+        }
+
+        function celebrate() {
+            confetti({
+                particleCount: 200,
+                spread: 90,
+                origin: { y: 0.6 }
+            });
+            setTimeout(() => {
+                alert("Yay! Tumi amar Shona Bou! I Love You So Much! ❤️");
+            }, 500);
+        }
+    </script>
+
+</body>
+</html>
